@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>For Khanh Ly - Valentine 2026</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap");
+
+      :root {
+        --bg: #030308;
+        --flower-pink: #ffb1c1;
+        --flower-glow: rgba(255, 177, 193, 0.7);
+        --gold: #ffd700;
+        --heart-color: #ff4d6d;
+        --soil-base: #1a0f0a;
+        --soil-highlight: #3d2b1f;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(
+          circle at 50% 100%,
+          #1e1a3a 0%,
+          var(--bg) 100%
+        );
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        overflow: hidden;
+        font-family: "Dancing Script", cursive;
+        touch-action: none;
+      }
+
+      .star,
+      .grass-blade,
+      .stem,
+      .flower,
+      .romantic-heart,
+      .firefly {
+        will-change: transform, opacity;
+      }
+
+      .star-sky {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        opacity: 0;
+        animation: twinkle var(--t) infinite ease-in-out;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.2;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+      }
+
+      .mist {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 200%;
+        height: 300px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(100, 100, 255, 0.05) 0%,
+          transparent 70%
+        );
+        filter: blur(40px);
+        z-index: 5;
+        pointer-events: none;
+        animation: mist-move 20s linear infinite;
+      }
+      @keyframes mist-move {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      .soil-mound {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 100px;
+        background: linear-gradient(
+          to top,
+          var(--soil-base) 0%,
+          var(--soil-highlight) 100%
+        );
+        box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.5);
+        z-index: 10;
+        transform: translateY(100%);
+        animation: soil-rise 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      @keyframes soil-rise {
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      /* DÒNG CHỮ: Bỏ animation cũ, dùng class để kích hoạt */
+      .valentine-wish {
+        position: absolute;
+        top: 12%;
+        width: 100%;
+        text-align: center;
+        color: #fff;
+        font-size: clamp(1.8rem, 8vw, 2.8rem);
+        font-weight: bold;
+        text-shadow:
+          0 0 15px var(--flower-pink),
+          0 0 30px var(--flower-pink);
+        opacity: 0;
+        z-index: 100;
+        padding: 0 10px;
+        transition: opacity 3s ease-out;
+      }
+      .valentine-wish.show {
+        opacity: 1;
+      }
+
+      .garden-base {
+        position: absolute;
+        width: 100%;
+        height: 1px;
+        bottom: 80px;
+        z-index: 15;
+      }
+
+      .grass-blade {
+        position: absolute;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(
+          90deg,
+          #1b5e20 0%,
+          #43a047 50%,
+          #1b5e20 100%
+        );
+        clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        transform-origin: bottom center;
+        opacity: 0;
+        animation:
+          grass-rise 1.5s ease-out forwards var(--delay),
+          grass-sway var(--speed) infinite ease-in-out calc(var(--delay) + 1.5s);
+      }
+      @keyframes grass-rise {
+        from {
+          height: 0;
+          opacity: 0;
+        }
+        to {
+          height: var(--h);
+          opacity: 1;
+          transform: rotate(var(--r));
+        }
+      }
+      @keyframes grass-sway {
+        0%,
+        100% {
+          transform: rotate(var(--r));
+        }
+        50% {
+          transform: rotate(calc(var(--r) + 8deg));
+        }
+      }
+
+      .stem {
+        position: absolute;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(to top, #0a2e1a, #4caf50);
+        border-radius: 4px;
+        transform-origin: bottom center;
+        opacity: 0;
+        animation:
+          grow-stem 3s ease-out forwards,
+          sway-flower 4s infinite ease-in-out 3s;
+      }
+      @keyframes grow-stem {
+        from {
+          height: 0;
+          opacity: 0;
+        }
+        to {
+          height: var(--h);
+          opacity: 1;
+          transform: rotate(var(--final-angle));
+        }
+      }
+      @keyframes sway-flower {
+        0%,
+        100% {
+          transform: rotate(var(--final-angle));
+        }
+        50% {
+          transform: rotate(calc(var(--final-angle) + 3deg));
+        }
+      }
+
+      .leaf {
+        position: absolute;
+        width: 16px;
+        height: 9px;
+        background: #2e7d32;
+        border-radius: 0 100% 0 100%;
+        transform-origin: left center;
+        opacity: 0.8;
+      }
+
+      .flower {
+        position: absolute;
+        width: 34px;
+        height: 34px;
+        top: -17px;
+        left: 50%;
+        transform: translateX(-50%) scale(0);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: bloom-random 2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards
+          var(--flower-delay);
+      }
+      @keyframes bloom-random {
+        to {
+          transform: translateX(-50%) scale(var(--f-scale));
+          filter: drop-shadow(0 0 10px var(--flower-glow));
+        }
+      }
+
+      .petal {
+        position: absolute;
+        width: 17px;
+        height: 25px;
+        background: var(--flower-pink);
+        border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+        transform-origin: bottom center;
+        box-shadow: inset 0 -3px 8px rgba(255, 255, 255, 0.4);
+      }
+      .pistil {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        background: radial-gradient(circle, #fff, var(--gold), #fbc02d);
+        border-radius: 50%;
+        z-index: 5;
+        box-shadow: 0 0 8px var(--gold);
+      }
+
+      .firefly {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: var(--gold);
+        border-radius: 50%;
+        filter: blur(1px);
+        box-shadow: 0 0 8px 2px var(--gold);
+        pointer-events: none;
+        z-index: 25;
+        opacity: 0;
+        animation:
+          firefly-move var(--d) infinite ease-in-out,
+          firefly-flash 3s infinite alternate;
+      }
+      @keyframes firefly-move {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(var(--x), var(--y));
+        }
+      }
+      @keyframes firefly-flash {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.8;
+          transform: scale(1.2);
+        }
+      }
+
+      .romantic-heart {
+        position: absolute;
+        bottom: -50px;
+        pointer-events: none;
+        z-index: 5;
+        opacity: 0;
+        animation: heart-fly var(--duration) ease-in infinite;
+      }
+      .romantic-heart svg {
+        fill: var(--heart-color);
+        filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.6));
+      }
+      @keyframes heart-fly {
+        0% {
+          transform: translateY(0) scale(0) rotate(0deg);
+          opacity: 0;
+        }
+        20% {
+          opacity: var(--max-op);
+          transform: translateY(-100px) scale(var(--s)) rotate(var(--r));
+        }
+        100% {
+          transform: translateY(-110vh) translateX(var(--drift))
+            rotate(calc(var(--r) + 360deg));
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="star-sky" id="starSky"></div>
+    <div class="mist"></div>
+    <div class="valentine-wish" id="wish">
+      Happy Valentine's Day, Khanh Ly ❤️
+    </div>
+    <div class="soil-mound"></div>
+    <div class="garden-base" id="garden"></div>
+
+    <script>
+      const garden = document.getElementById("garden");
+      const starSky = document.getElementById("starSky");
+      const wishText = document.getElementById("wish");
+
+      // 1. Tạo sao
+      const starFrag = document.createDocumentFragment();
+      for (let i = 0; i < 150; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        const size = Math.random() * 2 + 1;
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.top = Math.random() * 70 + "vh";
+        star.style.setProperty("--t", 2 + Math.random() * 4 + "s");
+        star.style.animationDelay = Math.random() * 5 + "s";
+        starFrag.appendChild(star);
+      }
+      starSky.appendChild(starFrag);
+
+      // 2. Tạo cỏ
+      function initGrass() {
+        const grassFrag = document.createDocumentFragment();
+        for (let i = 0; i < 280; i++) {
+          const blade = document.createElement("div");
+          blade.className = "grass-blade";
+          blade.style.left = Math.random() * 100 + "vw";
+          blade.style.setProperty("--h", Math.random() * 55 + 45 + "px");
+          blade.style.setProperty("--delay", Math.random() * 2 + "s");
+          blade.style.setProperty("--r", Math.random() * 30 - 15 + "deg");
+          blade.style.setProperty("--speed", 2 + Math.random() * 2 + "s");
+          grassFrag.appendChild(blade);
+        }
+        garden.appendChild(grassFrag);
+      }
+      setTimeout(initGrass, 1000);
+
+      // 3. Tạo hoa & Kích hoạt lời chúc
+      function createFlowers() {
+        const numFlowers = 150;
+        const batchSize = 30;
+        let created = 0;
+        let maxDelay = 0;
+
+        function addBatch() {
+          const flowerFrag = document.createDocumentFragment();
+          const limit = Math.min(created + batchSize, numFlowers);
+
+          for (let i = created; i < limit; i++) {
+            const stem = document.createElement("div");
+            stem.className = "stem";
+            const xPos = (Math.random() - 0.5) * 95;
+            const h = 150 + Math.random() * 250;
+            const finalAngle = Math.random() * 40 - 20;
+            const delay = Math.random() * 4;
+
+            // Tính toán thời gian hoa cuối cùng nở xong
+            // (Thân mọc 3s + Hoa bắt đầu nở sau delay 2s + Hoa nở 2s)
+            const finishTime = delay + 2 + 2;
+            if (finishTime > maxDelay) maxDelay = finishTime;
+
+            stem.style.left = `calc(50% + ${xPos}vw)`;
+            stem.style.setProperty("--h", h + "px");
+            stem.style.setProperty("--final-angle", finalAngle + "deg");
+            stem.style.animationDelay = `${delay}s, ${delay + 3}s`;
+
+            for (let l = 0; l < 2; l++) {
+              const leaf = document.createElement("div");
+              leaf.className = "leaf";
+              const side = Math.random() > 0.5 ? 1 : -1;
+              leaf.style.bottom = 30 + Math.random() * 100 + "px";
+              leaf.style.transform = `rotate(${Math.random() * 50 * side}deg) scaleX(${side})`;
+              stem.appendChild(leaf);
+            }
+
+            const flower = document.createElement("div");
+            flower.className = "flower";
+            flower.style.setProperty("--flower-delay", delay + 2 + "s");
+            flower.style.setProperty("--f-scale", 0.6 + Math.random() * 0.7);
+            flower.style.rotate = `${-finalAngle}deg`;
+
+            for (let p = 0; p < 5; p++) {
+              const petal = document.createElement("div");
+              petal.className = "petal";
+              petal.style.transform = `translateY(-50%) rotate(${p * 72}deg)`;
+              flower.appendChild(petal);
+            }
+            const pistil = document.createElement("div");
+            pistil.className = "pistil";
+            flower.appendChild(pistil);
+
+            stem.appendChild(flower);
+            flowerFrag.appendChild(stem);
+          }
+          garden.appendChild(flowerFrag);
+          created = limit;
+
+          if (created < numFlowers) {
+            requestAnimationFrame(addBatch);
+          } else {
+            // Khi bông hoa cuối cùng của đợt cuối được tạo,
+            // chờ cho đến khi nó nở xong rồi hiện chữ
+            setTimeout(() => {
+              wishText.classList.add("show");
+            }, maxDelay * 1000);
+          }
+        }
+        addBatch();
+      }
+      setTimeout(createFlowers, 3000);
+
+      // 4. Đom đóm & Trái tim
+      setTimeout(() => {
+        const ffFrag = document.createDocumentFragment();
+        for (let i = 0; i < 45; i++) {
+          const ff = document.createElement("div");
+          ff.className = "firefly";
+          ff.style.cssText = `left:${Math.random() * 100}vw; bottom:${80 + Math.random() * 150}px; --d:${4 + Math.random() * 6}s; --x:${Math.random() * 80 - 40}px; --y:${Math.random() * 50 - 25}px; animation-delay:${Math.random() * 5}s;`;
+          ffFrag.appendChild(ff);
+        }
+        document.body.appendChild(ffFrag);
+      }, 5000);
+
+      setTimeout(() => {
+        setInterval(() => {
+          const h = document.createElement("div");
+          h.className = "romantic-heart";
+          h.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+          const size = 10 + Math.random() * 20;
+          h.style.cssText = `width:${size}px; left:${Math.random() * 100}vw; --duration:${6 + Math.random() * 6}s; --drift:${Math.random() * 200 - 100}px; --s:${0.5 + Math.random() * 1.2}; --r:${Math.random() * 60 - 30}deg; --max-op:${0.4 + Math.random() * 0.4};`;
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 12000);
+        }, 450);
+      }, 5000);
+    </script>
+  </body>
+</html>
